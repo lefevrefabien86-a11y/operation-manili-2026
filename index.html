@@ -1,1 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission Secrète - Noël 2026</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ font-family:Arial,sans-serif;
+ color:white;
+ background:linear-gradient(135deg,#080010,#1a0d2e,#31104f);
+ min-height:100vh;
+ overflow:hidden;
+}
+
+.bg{
+ position:fixed;
+ inset:0;
+ background:
+ radial-gradient(circle at 20% 20%,rgba(255,215,0,.2),transparent 30%),
+ radial-gradient(circle at 80% 80%,rgba(255,255,255,.1),transparent 30%);
+ animation:pulse 8s infinite;
+}
+
+@keyframes pulse{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.1)}
+}
+
+.container{
+ position:relative;
+ z-index:2;
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
+}
+
+h1{
+ font-size:clamp(2.5rem,8vw,5rem);
+ color:#ffd700;
+ text-shadow:0 0 20px gold;
+ margin-bottom:20px;
+ animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+ from{opacity:.8}
+ to{opacity:1}
+}
+
+p{
+ max-width:800px;
+ font-size:clamp(1.1rem,3vw,1.6rem);
+ margin-bottom:30px;
+}
+
+button{
+ padding:18px 35px;
+ border:none;
+ border-radius:50px;
+ background:linear-gradient(45deg,#ffb000,#ff6f00);
+ color:white;
+ font-size:1.2rem;
+ cursor:pointer;
+}
+
+button:hover{
+ transform:scale(1.05);
+}
+
+.hidden{
+ display:none;
+}
+
+.card{
+ background:rgba(255,255,255,.1);
+ backdrop-filter:blur(10px);
+ border-radius:20px;
+ padding:20px;
+ margin:15px;
+ width:min(90vw,500px);
+}
+
+.question{
+ font-size:1.5rem;
+ margin-bottom:20px;
+}
+
+.answer{
+ display:block;
+ width:100%;
+ margin:10px 0;
+}
+
+.final{
+ font-size:clamp(2rem,6vw,4rem);
+ color:#ffd700;
+ text-shadow:0 0 25px gold;
+ margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+
+<div id="intro">
+
+<h1>🎄 NOËL 2026 🎄</h1>
+
+<p>
+Une mission secrète vous attend...
+<br><br>
+Personne ne quitte cette pièce avant d'avoir découvert son cadeau !
+</p>
+
+<button onclick="startMission()">
+Commencer la mission
+</button>
+
+</div>
+
+<div id="quiz" class="hidden"></div>
+
+<div id="reveal" class="hidden">
+
+<div class="final">
+🔓 ESCAPE GAME IDENTIFIÉ
+</div>
+
+<div class="card">
+<h2>🧠 5 SENS</h2>
+<br>
+17h30 · 3 joueurs
+<br><br>
+Nico<br>
+Céline<br>
+Sofia
+<br><br>
+Arrivée : 17h25
+</div>
+
+<div class="card">
+<h2>😂 AUX PORTES DU RIRE</h2>
+<br>
+18h00 · 4 joueurs
+<br><br>
+Loune<br>
+Sarah<br>
+Mamie<br>
+Céline
+<br><br>
+Arrivée : 17h55
+</div>
+
+<br>
+
+<button onclick="grandFinal()">
+🎬 Bande-annonce finale
+</button>
+
+</div>
+
+<div id="final" class="hidden">
+
+<h1>🎁 VOTRE CADEAU 🎁</h1>
+
+<div class="final">
+MANILI ESCAPE GAME
+</div>
+
+<p>
+📍 Saint-Jean-de-Braye
+<br><br>
+🗓️ 26 décembre 2026
+<br><br>
+Préparez vos cerveaux...
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const questions=[
+{
+q:"Qui est le plus susceptible de fouiller partout pour trouver un indice ?",
+a:["Nico","Mamie","Tout le monde"],
+good:2
+},
+{
+q:"Quelle qualité est indispensable dans une enquête ?",
+a:["Dormir","Observer","Téléphoner"],
+good:1
+},
+{
+q:"Quel jeu repose sur les énigmes ?",
+a:["Escape Game","Pétanque","Jardinage"],
+good:0
+}
+];
+
+let current=0;
+
+function startMission(){
+ document.getElementById('intro').classList.add('hidden');
+ showQuestion();
+}
+
+function showQuestion(){
+
+ const c=document.getElementById('quiz');
+
+ const q=questions[current];
+
+ c.classList.remove('hidden');
+
+ c.innerHTML=
+ `
+ <div class="card">
+ <div class="question">${q.q}</div>
+
+ ${q.a.map((a,i)=>
+ `<button class="answer" onclick="answer(${i})">${a}</button>`
+ ).join('')}
+
+ </div>
+ `;
+}
+
+function answer(i){
+
+ if(i!==questions[current].good){
+   alert("🔒 Mauvaise piste !");
+   return;
+ }
+
+ current++;
+
+ if(current>=questions.length){
+    document.getElementById('quiz').classList.add('hidden');
+    document.getElementById('reveal').classList.remove('hidden');
+ }else{
+    showQuestion();
+ }
+}
+
+function grandFinal(){
+
+ document.getElementById('reveal').classList.add('hidden');
+ document.getElementById('final').classList.remove('hidden');
+
+}
+</script>
+
+</body>
+</html>
 
